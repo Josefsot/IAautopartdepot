@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Auto Part Depot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #E1BAFF;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="homescreen.html">Auto Part Depot</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="listings.html">Back to Listings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="buyerlogin.html">Buyer Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sellerlogin.html">Seller Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <img src="hondacivicvisorog.webp" alt="Product Image" class="img-fluid" style="border-radius: 8px;">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h2 id="productName">Product Name</h2>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <p><strong>Price:</strong> <span id="productPrice">$0.00</span></p>
+                        <p><strong>Condition:</strong> <span id="productCondition">N/A</span></p>
+                        <p><strong>Item Code:</strong> <span id="productCode">N/A</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Seller:</strong> <span id="productSeller">N/A</span></p>
+                        <p><strong>Shipping:</strong> <span id="productShipping">N/A</span></p>
+                        <p><strong>In Stock:</strong> <span id="productStock">Yes</span></p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h4>Description</h4>
+                <p id="productDescription">Product description will appear here.</p>
+
+                <hr>
+
+                <h4>Seller Information</h4>
+                <p>
+                    <strong>Seller Name:</strong> <span id="sellerName">N/A</span><br>
+                    <strong>Rating:</strong> <span id="sellerRating">★★★★★ (4.8/5)</span><br>
+                    <strong>Contact:</strong> <span id="sellerContact">seller@example.com</span>
+                </p>
+
+                <hr>
+
+                <h4>Reviews</h4>
+                <div id="reviewsSection">
+                    <p class="text-muted">No reviews yet</p>
+                </div>
+
+                <hr>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <button class="btn btn-primary btn-lg" type="button" id="addToCartBtn">Add to Cart</button>
+                    <button class="btn btn-outline-secondary btn-lg" type="button" id="contactSellerBtn">Contact Seller</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container for Notifications -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="successToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">Item added to cart!</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Seller Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Contact Seller</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="buyerName" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="buyerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="buyerEmail" class="form-label">Your Email</label>
+                            <input type="email" class="form-control" id="buyerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="messageText" class="form-label">Message</label>
+                            <textarea class="form-control" id="messageText" rows="4" placeholder="Ask about the product..." required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="sendMessageBtn">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Auto Part Depot
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Sample product data with images & reviews
+        const products = {
+            1: {
+                name: "2015 Honda Civic Driver Side Visor",
+                image: "hondacivicvisorog.webp",
+                price: "$18.00",
+                condition: "Used - Good",
+                code: "HCC-VS-001",
+                seller: "John's Auto Parts",
+                shipping: "Free shipping on orders over $50",
+                description: "Original factory visor in good working condition. Minor wear on edges. Fits 2015 Honda Civic models.",
+                sellerName: "John's Auto Parts",
+                sellerRating: "★★★★★ (4.9/5)",
+                sellerContact: "johns.autoparts@example.com",
+                reviews: [
+                    {author: "Emily", rating: 5, comment: "Fits perfectly and arrived quickly."},
+                    {author: "Carlos", rating: 4, comment: "Good condition but had a small scratch."}
+                ]
+            },
+            2: {
+                name: "2012 Toyota Corolla Window Regulator",
+                image: "2012corolla regulator500px.jpg",
+                price: "$35.00",
+                condition: "Used - Fair",
+                code: "TC-WR-002",
+                seller: "Parts Paradise LLC",
+                shipping: "$5.99 Standard Shipping",
+                description: "Manual window regulator. Functions properly. Some cosmetic wear visible. Compatible with 2012 Toyota Corolla.",
+                sellerName: "Parts Paradise LLC",
+                sellerRating: "★★★★☆ (4.5/5)",
+                sellerContact: "info@partsparadise.com",
+                reviews: [
+                    {author: "Anita", rating: 4, comment: "Works fine but was a bit noisy."}
+                ]
+            },
+            3: {
+                name: "2008 Ford Focus Rear Door Window Motor",
+                image: "2008fordfocuswindowmotor.jpg",
+                price: "$42.00",
+                condition: "Used - Good",
+                code: "FF-WM-003",
+                seller: "Mike's Salvage & Parts",
+                shipping: "$8.99 Standard Shipping",
+                description: "Power window motor tested and working. Removed from 2008 Focus sedan. Includes motor assembly.",
+                sellerName: "Mike's Salvage & Parts",
+                sellerRating: "★★★★★ (4.7/5)",
+                sellerContact: "mike@salvageparts.com",
+                reviews: []
+            },
+            4: {
+                name: "2014 Chevy Cruze Window Regulator Assembly",
+                image: "2014cehvycruzeregulator.webp",
+                price: "$55.00",
+                condition: "Used - Good",
+                code: "CC-WRA-004",
+                seller: "Auto Salvage Direct",
+                shipping: "Free shipping on orders over $50",
+                description: "Complete window regulator assembly. Includes all brackets and hardware. Working condition. Driver or passenger side compatible.",
+                sellerName: "Auto Salvage Direct",
+                sellerRating: "★★★★★ (4.8/5)",
+                sellerContact: "orders@autosalvagedirect.com",
+                reviews: []
+            },
+            5: {
+                name: "2010 Mazda 3 Passenger Side Visor with Mirror",
+                image: "2010mazdavisorwmiror.jpg",
+                price: "$28.00",
+                condition: "Used - Excellent",
+                code: "M3-VS-005",
+                seller: "Quality Auto Recyclers",
+                shipping: "$4.99 Standard Shipping",
+                description: "Original visor with integrated vanity mirror. Excellent cosmetic condition. No cracks or damage. Includes mounting hardware.",
+                sellerName: "Quality Auto Recyclers",
+                sellerRating: "★★★★★ (4.9/5)",
+                sellerContact: "quality@autorecyclers.com",
+                reviews: []
+            },
+            6: {
+                name: "2011 Hyundai Elantra Front Window Regulator",
+                image: "2011hyundairregulator.jpg",
+                price: "$32.00",
+                condition: "Used - Fair",
+                code: "HE-WR-006",
+                seller: "Budget Parts Warehouse",
+                shipping: "$5.99 Standard Shipping",
+                description: "Manual window regulator for front driver or passenger side. Functional but shows age. Great for project cars. Tested and working.",
+                sellerName: "Budget Parts Warehouse",
+                sellerRating: "★★★★☆ (4.4/5)",
+                sellerContact: "support@budgetparts.com",
+                reviews: []
+            }
+        };
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 1;
+        const product = products[productId];
+
+        if (product) {
+            // basic info
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productPrice').textContent = product.price;
+            document.getElementById('productCondition').textContent = product.condition;
+            document.getElementById('productCode').textContent = product.code;
+            document.getElementById('productSeller').textContent = product.seller;
+            document.getElementById('productShipping').textContent = product.shipping;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('sellerName').textContent = product.sellerName;
+            document.getElementById('sellerRating').textContent = product.sellerRating;
+            document.getElementById('sellerContact').textContent = product.sellerContact;
+
+            // image
+            const imgEl = document.querySelector('.card-body img');
+            if (imgEl && product.image) {
+                imgEl.src = product.image;
+                imgEl.alt = product.name;
+            }
+
+            // reviews
+            const reviewsSection = document.getElementById('reviewsSection');
+            reviewsSection.innerHTML = '';
+            if (product.reviews && product.reviews.length > 0) {
+                product.reviews.forEach(r => {
+                    const div = document.createElement('div');
+                    div.classList.add('mb-3');
+                    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                    div.innerHTML = `<strong>${r.author}</strong> &ndash; ${stars}<br>${r.comment}`;
+                    reviewsSection.appendChild(div);
+                });
+            } else {
+                reviewsSection.innerHTML = '<p class="text-muted">No reviews yet</p>';
+            }
+        }
+    </script>
+</body>
+</html>
